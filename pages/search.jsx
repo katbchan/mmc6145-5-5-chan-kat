@@ -13,9 +13,7 @@ export async function getServerSideProps(context) {
   const { query } = context
   const searchTerm = query.q || ''
   if (searchTerm) {
-    props.recipes = await searchRecipes(searchTerm)  // ← Add recipes to props object
-  } else {
-    props.recipes = []  // ← Empty array if no search term
+    props.recipes = await searchRecipes(searchTerm)
   }
   return { props }
 }
